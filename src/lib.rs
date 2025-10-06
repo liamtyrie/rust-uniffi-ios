@@ -1,14 +1,17 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+uniffi::set_scaffolding!();
+
+#[derive(uniffi::Enum)]
+pub enum Fruits {
+    Watermelon,
+    Cranberry,
+    Cherry,
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
+#[uniffi::export]
+pub fn eat_fruit(fruit: Fruits) -> String {
+    match fruit {
+        Fruits::Watermelon => "Eating Watermelon".to_string(),
+        Fruits::Cranberry => "Eating Cranberry".to_string(),
+        Fruits::Cherry => "Eating Cherry".to_string(),
     }
 }

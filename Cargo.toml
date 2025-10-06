@@ -5,7 +5,7 @@ edition = "2024"
 
 [lib]
 crate-type = ["staticlib"]
-name = "rust-uniffi-ios"
+name = "rust_uniffi_ios"
 
 [[bin]]
 name = "uniffi-bindgen"
