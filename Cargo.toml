@@ -3,4 +3,20 @@ name = "rust-uniffi-ios"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+crate-type = ["staticlib"]
+name = "rust-uniffi-ios"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[profile.release]
+opt-level = 'z'
+lto = true
+strip = true
+panic = "abort"
+debug = false
+
 [dependencies]
+uniffi = { version = "0.28.0", features = ["cli"]}
